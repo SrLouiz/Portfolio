@@ -1,0 +1,538 @@
+/* portfolio.module.css
+   Importa JetBrains Mono en tu layout.tsx o _document.tsx:
+   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+*/
+
+/* ── ROOT ──────────────────────────────────────────────────────────────────── */
+.root {
+  background: #060a12;
+  color: #c8d4e8;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── ESTRELLAS & NEBULOSAS ─────────────────────────────────────────────────── */
+.starsLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.nebula1 {
+  position: fixed;
+  top: -10%;
+  right: -5%;
+  width: 520px;
+  height: 420px;
+  background: radial-gradient(
+    ellipse at 60% 40%,
+    rgba(88, 28, 220, 0.12) 0%,
+    rgba(20, 80, 160, 0.07) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nebula2 {
+  position: fixed;
+  bottom: 20%;
+  left: -10%;
+  width: 400px;
+  height: 300px;
+  background: radial-gradient(
+    ellipse at 40% 60%,
+    rgba(0, 180, 150, 0.07) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVEGACIÓN ────────────────────────────────────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(6, 10, 18, 0.82);
+  border-bottom: 0.5px solid rgba(100, 140, 200, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navInner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navLogo {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e8eef8;
+  letter-spacing: -0.5px;
+}
+
+.navDot {
+  color: #5b9cf6;
+}
+
+.navLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.navLinks a {
+  font-size: 12px;
+  color: #6b7fa0;
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.navLinks a:hover {
+  color: #8bb8f8;
+}
+
+/* ── CONTENIDO PRINCIPAL ───────────────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+/* ── HERO ──────────────────────────────────────────────────────────────────── */
+.hero {
+  padding: 64px 0 72px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 40px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 40px 0 48px;
+  }
+}
+
+/* Foto/iniciales */
+.heroImgWrap {
+  flex-shrink: 0;
+  width: 128px;
+  height: 128px;
+  position: relative;
+}
+
+.heroImgRing {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #5b9cf6, #8b5cf6, #06b6d4, #5b9cf6);
+  opacity: 0.5;
+}
+
+.heroImgInner {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #0f1624;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 32px;
+  font-weight: 500;
+  color: #8bb8f8;
+  overflow: hidden;
+}
+
+/* Badge "disponible" */
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 0.5px solid rgba(91, 156, 246, 0.25);
+  border-radius: 20px;
+  background: rgba(91, 156, 246, 0.06);
+  font-size: 11px;
+  font-family: "JetBrains Mono", monospace;
+  color: #6b9fd4;
+  margin-bottom: 18px;
+  letter-spacing: 0.3px;
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.6);
+  animation: pulse 2.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.heroName {
+  font-size: 42px;
+  font-weight: 600;
+  color: #eef2fa;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .heroName {
+    font-size: 34px;
+  }
+}
+
+.heroRole {
+  font-size: 15px;
+  color: #5b9cf6;
+  font-weight: 400;
+  margin-bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: -0.3px;
+}
+
+.heroRole span {
+  color: #7c6fcd;
+}
+
+.heroCoords {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: #344060;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.heroDesc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #7a8fb0;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+.btnContact {
+  display: inline-block;
+  padding: 10px 22px;
+  background: rgba(91, 156, 246, 0.1);
+  border: 0.5px solid rgba(91, 156, 246, 0.4);
+  border-radius: 8px;
+  color: #8bb8f8;
+  font-size: 13px;
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  letter-spacing: 0.2px;
+}
+
+.btnContact:hover {
+  background: rgba(91, 156, 246, 0.18);
+  border-color: rgba(91, 156, 246, 0.65);
+  color: #c8dcfa;
+}
+
+/* ── SECCIONES ─────────────────────────────────────────────────────────────── */
+.section {
+  margin-bottom: 64px;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.sectionSlash {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+
+.sectionLabelText {
+  font-size: 11px;
+  font-weight: 500;
+  color: #8da4c8;
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.sectionLine {
+  flex: 1;
+  height: 0.5px;
+  background: rgba(91, 156, 246, 0.12);
+}
+
+/* ── PROYECTOS ─────────────────────────────────────────────────────────────── */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.projectCard {
+  border: 0.5px solid rgba(91, 156, 246, 0.12);
+  border-radius: 12px;
+  padding: 24px;
+  background: rgba(12, 20, 36, 0.6);
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.projectCard:hover {
+  border-color: rgba(91, 156, 246, 0.3);
+  background: rgba(14, 24, 44, 0.9);
+  transform: translateY(-2px);
+}
+
+/* Línea superior luminosa */
+.cardTopLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(91, 156, 246, 0.3),
+    transparent
+  );
+}
+
+.cardSector {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  color: #354060;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.cardTitle {
+  font-size: 17px;
+  font-weight: 500;
+  color: #dce8fa;
+  letter-spacing: -0.3px;
+}
+
+.cardLink {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3a5070;
+  border: 0.5px solid rgba(91, 156, 246, 0.1);
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.cardLink:hover {
+  color: #8bb8f8;
+  border-color: rgba(91, 156, 246, 0.35);
+}
+
+.cardDesc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #5a7098;
+  margin-bottom: 18px;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Tags de tecnología */
+.tag {
+  padding: 3px 9px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  border-radius: 5px;
+  letter-spacing: 0.3px;
+}
+
+.tag_js {
+  background: rgba(250, 200, 60, 0.08);
+  border: 0.5px solid rgba(250, 200, 60, 0.2);
+  color: #b8920a;
+}
+
+.tag_sql {
+  background: rgba(91, 156, 246, 0.08);
+  border: 0.5px solid rgba(91, 156, 246, 0.2);
+  color: #4a80c4;
+}
+
+.tag_jsp {
+  background: rgba(140, 100, 240, 0.08);
+  border: 0.5px solid rgba(140, 100, 240, 0.2);
+  color: #7c5ec4;
+}
+
+.tag_next {
+  background: rgba(200, 210, 230, 0.06);
+  border: 0.5px solid rgba(200, 210, 230, 0.12);
+  color: #6a7a98;
+}
+
+.tag_fb {
+  background: rgba(255, 140, 60, 0.08);
+  border: 0.5px solid rgba(255, 140, 60, 0.18);
+  color: #c46a20;
+}
+
+.tag_ts {
+  background: rgba(49, 120, 198, 0.1);
+  border: 0.5px solid rgba(49, 120, 198, 0.25);
+  color: #3b82c4;
+}
+
+.tag_py {
+  background: rgba(52, 211, 153, 0.07);
+  border: 0.5px solid rgba(52, 211, 153, 0.2);
+  color: #22a87a;
+}
+
+/* ── EDUCACIÓN ─────────────────────────────────────────────────────────────── */
+.eduCard {
+  border: 0.5px solid rgba(52, 211, 153, 0.12);
+  border-radius: 12px;
+  padding: 22px 24px 22px 28px;
+  background: rgba(10, 20, 18, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.eduSideLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #34d399, rgba(52, 211, 153, 0.1));
+  border-radius: 0;
+}
+
+.eduDegree {
+  font-size: 16px;
+  font-weight: 500;
+  color: #dce8fa;
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+
+.eduUniv {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: #34d399;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+
+.eduDesc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #5a7098;
+}
+
+/* ── HABILIDADES ───────────────────────────────────────────────────────────── */
+.skillsBlock {
+  margin-bottom: 20px;
+}
+
+.skillsCat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: #344060;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.skillsTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillTag {
+  padding: 5px 12px;
+  font-size: 12px;
+  border: 0.5px solid rgba(91, 156, 246, 0.14);
+  border-radius: 7px;
+  background: rgba(12, 22, 40, 0.7);
+  color: #7090b8;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  cursor: default;
+}
+
+.skillTag:hover {
+  border-color: rgba(91, 156, 246, 0.35);
+  color: #a8c4e8;
+  background: rgba(91, 156, 246, 0.07);
+}
+
+/* ── FOOTER ────────────────────────────────────────────────────────────────── */
+.footer {
+  padding: 32px 0 16px;
+  border-top: 0.5px solid rgba(91, 156, 246, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footerMono {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: #2a3850;
+  letter-spacing: 0.5px;
+}
